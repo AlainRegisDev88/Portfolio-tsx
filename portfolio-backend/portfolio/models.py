@@ -89,4 +89,15 @@ class Education(models.Model):
     def __str__(self):
         return self.school
     
+
+class Journey(models.Model):
+    uuid = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
+    start_date = models.DateField()
+    end_date = models.DateField()
+    title = models.CharField(max_length=50)
+    institution = models.CharField(max_length=50)
+    description = models.TextField(default="")
+    
+    def __str__(self):
+        return self.title
     
