@@ -6,6 +6,7 @@ const AboutSection = () => {
 
     type Profile = { 
         id: string,
+        about_me: string[],
         name: string,
         picture: string,
         address: string,
@@ -15,6 +16,7 @@ const AboutSection = () => {
         year: string,
         focus: string,
         languages: string[]
+
     }
 
     const [profile, setProfile] = useState<Profile[]>([]);
@@ -44,15 +46,7 @@ const AboutSection = () => {
             <div className="about-grid reveal">
                 <div>
                     <div className="about-bio">
-                        <p>I'm Regis, a Computer Science student at Ashesi University in Ghana, originally from <strong>Ngororero,
-                            Western Province, Rwanda</strong>. I'm a MasterCard Foundation Scholar and a graduate of the Aspire
-                            Leaders Program, committed to using technology as a force for good across Africa.</p>
-                        <p>My mission is to build <strong>AI-powered tools that solve real problems</strong> — from weather
-                            prediction models for subsistence farmers in Rwanda to data systems that empower communities across the
-                            continent. I believe that the most impactful technology is built close to the people who need it.</p>
-                        <p>Beyond code, I serve as CMO and Developer on <strong>Annotate</strong>, a research workspace startup, and
-                            serve in Youths For Change at Ashesi, where we run digital skills training and community outreach programs.
-                            I play guitar and some games when the code needs to breathe.</p>
+                        {profile[0]?.about_me.map((about_me_unit) =>{return(<p>{about_me_unit}</p>)})}
                     </div>
                     <div style={{ marginTop: '48px' }}>
                         <div className="sec-eyebrow" style={{ marginBottom: '20px' }}>My Journey</div>
