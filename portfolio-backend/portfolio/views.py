@@ -2,8 +2,8 @@ from django.shortcuts import render
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework import viewsets
-from .models import Skills, Education, Profile, Projects, Experience
-from .serializers import SkillsSerializer, EducationSerializer, profileSerializer, ProjectsSerializer,ExperienceSerializer
+from .models import Skills, Education, Profile, Projects, Experience, Journey
+from .serializers import SkillsSerializer, EducationSerializer, profileSerializer, ProjectsSerializer,ExperienceSerializer, JourneySerializer
 # Create your views here.
 
 @api_view(['GET'])
@@ -28,4 +28,8 @@ class ProjectsViewSet(viewsets.ModelViewSet):
 class ExperienceViewSet(viewsets.ModelViewSet):
     queryset = Experience.objects.all()
     serializer_class = ExperienceSerializer
+
+class JourneyViewSet(viewsets.ModelViewSet):
+    queryset = Journey.objects.all()
+    serializer_class = JourneySerializer
     

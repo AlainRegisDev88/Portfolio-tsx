@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Skills, Education, Profile, Projects, Experience
+from .models import Skills, Education, Profile, Projects, Experience, Journey
 
 
 class SkillsSerializer(serializers.ModelSerializer): 
@@ -29,4 +29,10 @@ class ProjectsSerializer(serializers.ModelSerializer):
 class ExperienceSerializer(serializers.ModelSerializer):
     class Meta:
         model = Experience
+        fields = '__all__'
+        
+class JourneySerializer(serializers.ModelSerializer):
+    
+    class Meta:
+        model = Journey
         fields = '__all__'
