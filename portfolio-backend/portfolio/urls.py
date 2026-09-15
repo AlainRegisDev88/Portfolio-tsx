@@ -9,7 +9,7 @@ router.register(r'experience', views.ExperienceViewSet, basename='experience')
 router.register(r'skills', views.SkillsViewSet, basename="skills")
 router.register(r'education', views.EducationViewSet, basename="education")
 router.register(r'profile', views.ProfileViewSet, basename="profile")
-router.register(r'journey', views)
+router.register(r'journey', views.JourneyViewSet, basename='journey')
 
 
 urlpatterns = [
