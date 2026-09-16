@@ -92,7 +92,7 @@ class Education(models.Model):
 
 class Journey(models.Model):
     uuid = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
-    start_date = models.DateField()
+    start_date = models.DateField(null=True, blank=True)
     end_date = models.DateField(null=True, blank=True)
     title = models.CharField(max_length=50)
     institution = models.CharField(max_length=50)
