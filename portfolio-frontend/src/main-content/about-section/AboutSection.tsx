@@ -1,10 +1,12 @@
+import { formatDate } from '../../helpers/formatDates';
+import { JourneyServices } from '../../services/JourneyServices';
 import { ProfileServices } from '../../services/ProfileServices';
 import './AboutSection.css'
 import { useState, useEffect } from 'react';
 
 const AboutSection = () => {
 
-    type Profile = { 
+    type Profile = {
         id: string,
         about_me: string[],
         name: string,
@@ -19,10 +21,23 @@ const AboutSection = () => {
 
     }
 
-    const [profile, setProfile] = useState<Profile[]>([]);
+    type Journey = {
+        uuid: string,
+        start_date: string | null,
+        end_date: string | null,
+        title: string,
+        institution: string,
+        description: string
+    }
 
-    useEffect(()=>{
-        const getProjects = async () =>{
+
+
+    const [profile, setProfile] = useState<Profile[]>([]);
+    const [journey, setJourney] = useState<Journey[]>([]);
+
+
+    useEffect(() => {
+        const getProjects = async () => {
             try {
                 const result = await ProfileServices.getProfile()
                 console.log(result.data)
@@ -30,13 +45,28 @@ const AboutSection = () => {
             } catch (error) {
                 console.log(error)
             }
-            
 
-        } 
-        getProjects()
-    },[])
 
-    
+        }
+
+        const getJourney = async () => {
+            try {
+
+                const response = await JourneyServices.getJourney();
+                setJourney(response.data);
+
+            } catch (error) {
+                console.error("Issue with loading data", error);
+                alert("We are having trouble loading this page! Please Refresh");
+                // Here you can use state error and display it in case its needed
+            }
+        }
+
+        getJourney();
+        getProjects();
+    }, [])
+
+
     return (
         <section className="section" id="about">
             <div className="sec-header reveal">
@@ -46,12 +76,24 @@ const AboutSection = () => {
             <div className="about-grid reveal">
                 <div>
                     <div className="about-bio">
-                        {profile[0]?.about_me.map((about_me_unit) =>{return(<p>{about_me_unit}</p>)})}
+                        {profile[0]?.about_me.map((about_me_unit) => { return (<p>{about_me_unit}</p>) })}
                     </div>
                     <div style={{ marginTop: '48px' }}>
                         <div className="sec-eyebrow" style={{ marginBottom: '20px' }}>My Journey</div>
                         <div className="timeline">
-                            <div className="tl-item">
+
+                            {journey.map((step) => {
+                                return (
+                                    <div id={step.uuid} className="tl-item">
+                                        <div className="tl-year">{formatDate(step.start_date)} – {formatDate(step.end_date)}</div>
+                                        <div className="tl-role">{step.title}</div>
+                                        <div className="tl-org">{step.institution}</div>
+                                        <div className="tl-desc">{step.description}</div>
+                                    </div>
+                                )
+                            })}
+
+                            {/* <div className="tl-item">
                                 <div className="tl-year">2021 – 2024</div>
                                 <div className="tl-role">High School</div>
                                 <div className="tl-org">College Saint Andre, Rwanda</div>
@@ -90,7 +132,7 @@ const AboutSection = () => {
                                 <div className="tl-org">Focused on African challenges</div>
                                 <div className="tl-desc">Building crop disease detection, weather prediction, and community intelligence
                                     systems for farmers in my home region.</div>
-                            </div>
+                            </div> */}
                         </div>
                     </div>
                 </div>
@@ -104,7 +146,7 @@ const AboutSection = () => {
                         <div className="info-row"><span className="info-label">Program</span><span className="info-val">{profile[0]?.program}</span></div>
                         <div className="info-row"><span className="info-label">Year</span><span className="info-val">{profile[0]?.year}</span></div>
                         <div className="info-row"><span className="info-label">Focus</span><span className="info-val">{profile[0]?.focus}</span></div>
-                        <div className="info-row"><span className="info-label">Languages</span><span className="info-val">{profile[0]?.languages?.map((lang)=> lang).join(", ")}</span></div>
+                        <div className="info-row"><span className="info-label">Languages</span><span className="info-val">{profile[0]?.languages?.map((lang) => lang).join(", ")}</span></div>
                     </div>
                     <div
                         style={{ marginTop: '24px', background: 'var(--surface2)', border: '1px solid var(--border)', borderRadius: '12px', padding: '28px' }}
