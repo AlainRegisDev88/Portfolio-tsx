@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, type MouseEvent } from 'react'
 import './MainContent.css'
 import HomePage from './homepage/HomePage'
 import AboutSection from './about-section/AboutSection'
@@ -11,37 +11,37 @@ import BooksSection from './books-section/BooksSection'
 import HobbiesSection from './hobbies-section/HobbiesSection'
 import AchievementsSection from './achievements-section/AchievementsSection'
 import BlogSection from './blog-section/BlogSection'
-import ContactSection from './contact-section/ContactSection'
 import Footer from '../footer/Footer'
 
-const personalityTraits = [
-    { label: 'Curiosity', val: 95 },
-    { label: 'Discipline', val: 88 },
-    { label: 'Creativity', val: 80 },
-    { label: 'Adaptability', val: 85 },
-    { label: 'Teamwork', val: 90 }
-]
+type MainContentProps = {
+    sidebarOpen: boolean
+    toggleSidebar: () => void
+    closeSidebar: () => void
+}
 
-const MainContent = ({ sidebarOpen, toggleSidebar, closeSidebar }) => {
-    const canvasRef = useRef(null)
-    const [formMessage, setFormMessage] = useState('')
+type NeuralNode = {
+    x: number
+    y: number
+    vx: number
+    vy: number
+    r: number
+    pulse: number
+}
 
-    const handleSubmit = (e) => {
-        e.preventDefault()
-        setFormMessage("✓ Message received — I'll get back to you soon.")
-    }
-
-    const preventDefault = (e) => e.preventDefault()
+const MainContent = ({ sidebarOpen, toggleSidebar, closeSidebar }: MainContentProps) => {
+    const canvasRef = useRef<HTMLCanvasElement | null>(null)
+    const preventDefault = (event: MouseEvent<HTMLAnchorElement>) => event.preventDefault()
 
     useEffect(() => {
         const canvas = canvasRef.current
         if (!canvas) return
         const ctx = canvas.getContext('2d')
+        if (!ctx) return
         let W = window.innerWidth
         let H = window.innerHeight
-        let nodes = []
+        let nodes: NeuralNode[] = []
         const NODE_COUNT = 60
-        let animId
+        let animId: number | undefined
 
         const resizeCanvas = () => {
             W = canvas.width = window.innerWidth
@@ -121,8 +121,8 @@ const MainContent = ({ sidebarOpen, toggleSidebar, closeSidebar }) => {
     }, [])
 
     useEffect(() => {
-        const sections = Array.from(document.querySelectorAll('.section'))
-        const navItems = Array.from(document.querySelectorAll('.nav-item'))
+        const sections = Array.from(document.querySelectorAll<HTMLElement>('.section'))
+        const navItems = Array.from(document.querySelectorAll<HTMLElement>('.nav-item'))
 
         const updateActive = () => {
             let current = ''
@@ -166,7 +166,7 @@ const MainContent = ({ sidebarOpen, toggleSidebar, closeSidebar }) => {
             (entries) => {
                 entries.forEach((entry) => {
                     if (entry.isIntersecting) {
-                        entry.target.querySelectorAll('.skill-bar-fill').forEach((bar) => {
+                        entry.target.querySelectorAll<HTMLElement>('.skill-bar-fill').forEach((bar) => {
                             setTimeout(() => {
                                 bar.style.width = `${bar.dataset.w}%`
                             }, 200)
@@ -178,7 +178,7 @@ const MainContent = ({ sidebarOpen, toggleSidebar, closeSidebar }) => {
             { threshold: 0.2 }
         )
 
-        document.querySelectorAll('.skill-cat').forEach((cat) => barObserver.observe(cat))
+        document.querySelectorAll<HTMLElement>('.skill-cat').forEach((cat) => barObserver.observe(cat))
         return () => barObserver.disconnect()
     }, [])
 
@@ -189,7 +189,7 @@ const MainContent = ({ sidebarOpen, toggleSidebar, closeSidebar }) => {
             (entries) => {
                 entries.forEach((entry) => {
                     if (entry.isIntersecting) {
-                        entry.target.querySelectorAll('[data-pw]').forEach((bar) => {
+                        entry.target.querySelectorAll<HTMLElement>('[data-pw]').forEach((bar) => {
                             setTimeout(() => {
                                 bar.style.width = `${bar.dataset.pw}%`
                             }, 300)
@@ -209,18 +209,18 @@ const MainContent = ({ sidebarOpen, toggleSidebar, closeSidebar }) => {
 
             <canvas id="neural-canvas" ref={canvasRef}></canvas>
 
-            <button id="mobile-toggle" onClick={toggleSidebar} aria-label="Toggle menu">
+            <button id="mobile-toggle" onClick={toggleSidebar} aria-label="Toggle menu" aria-expanded={sidebarOpen}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                     <line x1="3" y1="7" x2="21" y2="7" />
                     <line x1="3" y1="12" x2="21" y2="12" />
                     <line x1="3" y1="17" x2="21" y2="17" />
                 </svg>
             </button>
-            <div className="sidebar-overlay" id="overlay" onClick={toggleSidebar}></div>
+            <div className="sidebar-overlay" id="overlay" onClick={closeSidebar}></div>
             <main className="main">
 
                 {/* <!-- HOME --> */}
-                <HomePage />
+                <HomePage preventDefault={preventDefault} />
 
                 {/* <!-- ABOUT --> */}
                 <AboutSection />
@@ -229,7 +229,7 @@ const MainContent = ({ sidebarOpen, toggleSidebar, closeSidebar }) => {
                 <SkillsSection />
 
                 {/* <!-- PROJECTS --> */}
-                <ProjectsSection />
+                <ProjectsSection preventDefault={preventDefault} />
 
                 {/* <!-- EXPERIENCE --> */}
                 <ExperinceSection />
@@ -251,12 +251,6 @@ const MainContent = ({ sidebarOpen, toggleSidebar, closeSidebar }) => {
                 
                 {/* <!-- BLOG --> */}
                 <BlogSection />
-
-                {/* <!-- CONTACT --> */}
-                <ContactSection
-                    preventDefault={preventDefault}
-                    handleSubmit={handleSubmit}
-                />
 
                 {/* <!-- FOOTER --> */}
                 <Footer />
