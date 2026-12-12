@@ -1,18 +1,9 @@
 import EducationServices from '../../services/EducationServices';
+import { formatDateReturnYear } from '../../helpers/formatDates';
 import './EducationSection.css'
 import { useState, useEffect } from 'react';
 
 const EducationSection = () => {
-
-    const getYear = (date: string | null | undefined) =>{
-        if(!date) return "Present"
-
-        const newDate = new Date(date.replace('/-/g', '/'))
-
-        return newDate.toLocaleDateString('en-US', {
-            year: 'numeric'
-        })
-    }
 
     type Education = {
         id: string,
@@ -47,7 +38,7 @@ const EducationSection = () => {
                 {education.map((course) =>{
                     return(
                         <div className="edu-card">
-                    <div className="edu-degree">{course.program} · {getYear(course.start_date)} – {getYear(course.end_date)}</div>
+                    <div className="edu-degree">{course.program} · {formatDateReturnYear(course.start_date)} – {formatDateReturnYear(course.end_date)}</div>
                     <div className="edu-school">{course.school}</div>
                     <div className="edu-detail" style={{ color: 'var(--text2)' }}>{course.location}</div>
                     <div className="edu-detail" style={{ color: 'var(--text3)', fontSize: '12px', fontFamily: 'var(--font-mono)' }}>{course.status}</div>

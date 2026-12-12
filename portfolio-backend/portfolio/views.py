@@ -9,27 +9,27 @@ from .serializers import SkillsSerializer, EducationSerializer, profileSerialize
 @api_view(['GET'])
 def hello_world(request):
     return Response({"message": "Hello world"})
-class ProfileViewSet(viewsets.ModelViewSet):
+class ProfileViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Profile.objects.all()
     serializer_class = profileSerializer
 
-class SkillsViewSet(viewsets.ModelViewSet):
+class SkillsViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Skills.objects.all()
     serializer_class = SkillsSerializer
 
-class EducationViewSet(viewsets.ModelViewSet):
+class EducationViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Education.objects.all()
     serializer_class = EducationSerializer
     
-class ProjectsViewSet(viewsets.ModelViewSet):
+class ProjectsViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Projects.objects.all()
     serializer_class = ProjectsSerializer
 
-class ExperienceViewSet(viewsets.ModelViewSet):
+class ExperienceViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Experience.objects.all()
     serializer_class = ExperienceSerializer
 
-class JourneyViewSet(viewsets.ModelViewSet):
+class JourneyViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Journey.objects.all()
     serializer_class = JourneySerializer
     

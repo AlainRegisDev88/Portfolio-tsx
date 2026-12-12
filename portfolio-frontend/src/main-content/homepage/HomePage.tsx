@@ -1,6 +1,11 @@
+import type { MouseEvent } from 'react'
 import './HomePage.css'
 
-const HomePage = ({preventDefault}) => {
+type HomePageProps = {
+    preventDefault: (event: MouseEvent<HTMLAnchorElement>) => void
+}
+
+const HomePage = ({ preventDefault }: HomePageProps) => {
     return ( 
         <section className="section" id="home">
                     <div className="hero-eyebrow">Computer Science Student</div>

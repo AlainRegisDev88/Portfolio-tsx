@@ -1,26 +1,20 @@
+// Dates from the API are "YYYY-MM-DD". new Date() reads that format as midnight UTC,
+// so format in UTC too; otherwise visitors west of UTC see the previous month.
 export const formatDate = (date: string | null | undefined) => {
-
     if (!date) return 'Present'
-    // const [day, month, year] = date.split("-").map(Number);
 
-    // const newDate = new Date(year, month - 1, day);
-
-    const newDate = new Date(date?.replace('/-/g', '/'));
-
-    return newDate.toLocaleDateString('en-US', {
+    return new Date(date).toLocaleDateString('en-US', {
         month: 'long',
-        year: 'numeric'
+        year: 'numeric',
+        timeZone: 'UTC'
     })
 }
 
-export const formatDateReturnYear = (date: string | null | undefined) =>{
+export const formatDateReturnYear = (date: string | null | undefined) => {
+    if (!date) return 'Present'
 
-    if(!date) return 'Present'
-    const newDate = new Date(date?.replace('/-/g', '/'));
-
-    return newDate.toLocaleDateString('en-US', {
-        year: 'numeric'
+    return new Date(date).toLocaleDateString('en-US', {
+        year: 'numeric',
+        timeZone: 'UTC'
     })
-
-
 }

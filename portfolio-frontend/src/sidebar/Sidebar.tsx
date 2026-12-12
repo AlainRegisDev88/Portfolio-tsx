@@ -1,7 +1,12 @@
 import './Sidebar.css'
 
 
-const Sidebar = ({ isOpen, onClose }) => {
+type SidebarProps = {
+    isOpen: boolean
+    onClose: () => void
+}
+
+const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
     
     return (
         <aside className={`sidebar${isOpen ? ' open' : ''}`} id="sidebar">
