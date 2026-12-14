@@ -1,8 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type MouseEvent } from 'react';
 import './ProjectsSection.css'
 import ProjectsService from '../../services/ProjectsService';
 
-const ProjectsSection = ({ preventDefault }) => {
+type ProjectsSectionProps = {
+    preventDefault: (event: MouseEvent<HTMLAnchorElement>) => void
+}
+
+const ProjectsSection = ({ preventDefault }: ProjectsSectionProps) => {
 
 
     type Projects = {
