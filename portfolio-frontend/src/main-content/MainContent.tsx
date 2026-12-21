@@ -4,7 +4,7 @@ import HomePage from './homepage/HomePage'
 import AboutSection from './about-section/AboutSection'
 import SkillsSection from './skills-section/SkillsSection'
 import ProjectsSection from './projects-section/ProjectsSection'
-import ExperinceSection from './experience-section/ExperienceSection'
+import ExperienceSection from './experience-section/ExperienceSection'
 import EducationSection from './education-section/EducationSection'
 import CertificationSection from './certifications-section/CertificationsSection'
 import BooksSection from './books-section/BooksSection'
@@ -210,7 +210,7 @@ const MainContent = ({ sidebarOpen, toggleSidebar, closeSidebar }: MainContentPr
                 <ProjectsSection />
 
                 {/* <!-- EXPERIENCE --> */}
-                <ExperinceSection />
+                <ExperienceSection />
 
                 {/* <!-- EDUCATION --> */}
                 <EducationSection />

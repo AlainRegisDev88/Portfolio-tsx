@@ -1,69 +1,20 @@
 import { formatDate } from '../../helpers/formatDates';
-import { JourneyServices } from '../../services/JourneyServices';
-import { ProfileServices } from '../../services/ProfileServices';
+import { profile, journey, type JourneyStep } from '../../data/content';
 import './AboutSection.css'
-import { useState, useEffect } from 'react';
+
+const stepDates = (step: JourneyStep) =>
+    step.start_date ? `${formatDate(step.start_date)} – ${formatDate(step.end_date)}` : 'Next'
 
 const AboutSection = () => {
-
-    type Profile = {
-        id: string,
-        about_me: string[],
-        name: string,
-        picture: string,
-        address: string,
-        nationality: string,
-        university: string,
-        program: string,
-        year: string,
-        focus: string,
-        languages: string[]
-
-    }
-
-    type Journey = {
-        uuid: string,
-        start_date: string | null,
-        end_date: string | null,
-        title: string,
-        institution: string,
-        description: string
-    }
-
-
-
-    const [profile, setProfile] = useState<Profile[]>([]);
-    const [journey, setJourney] = useState<Journey[]>([]);
-
-
-    useEffect(() => {
-        const getProjects = async () => {
-            try {
-                const result = await ProfileServices.getProfile()
-                setProfile(result.data)
-            } catch (error) {
-                console.log(error)
-            }
-
-
-        }
-
-        const getJourney = async () => {
-            try {
-
-                const response = await JourneyServices.getJourney();
-                setJourney(response.data);
-
-            } catch (error) {
-                console.error("Issue with loading data", error);
-                // Here you can use state error and display it in case its needed
-            }
-        }
-
-        getJourney();
-        getProjects();
-    }, [])
-
+    const facts: [string, string][] = [
+        ['Location', profile.address],
+        ['Origin', profile.nationality],
+        ['University', profile.university],
+        ['Program', profile.program],
+        ['Year', profile.year],
+        ['Focus', profile.focus],
+        ['Languages', profile.languages.join(', ')],
+    ]
 
     return (
         <section className="section" id="about">
@@ -74,37 +25,35 @@ const AboutSection = () => {
             <div className="about-grid reveal">
                 <div>
                     <div className="about-bio">
-                        {profile[0]?.about_me?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                        {profile.about_me.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
                     </div>
                     <div style={{ marginTop: '48px' }}>
                         <div className="sec-eyebrow" style={{ marginBottom: '20px' }}>My Journey</div>
                         <div className="timeline">
 
-                            {journey.map((step) => {
-                                return (
-                                    <div key={step.uuid} className="tl-item">
-                                        <div className="tl-year">{formatDate(step.start_date)} – {formatDate(step.end_date)}</div>
-                                        <div className="tl-role">{step.title}</div>
-                                        <div className="tl-org">{step.institution}</div>
-                                        <div className="tl-desc">{step.description}</div>
-                                    </div>
-                                )
-                            })}
-                            
+                            {journey.map((step) => (
+                                <div
+                                    key={step.title}
+                                    className={`tl-item${step.start_date && !step.end_date ? ' active' : ''}${!step.start_date ? ' next' : ''}`}
+                                >
+                                    <div className="tl-year">{stepDates(step)}</div>
+                                    <div className="tl-role">{step.title}</div>
+                                    <div className="tl-org">{step.institution}</div>
+                                    <div className="tl-desc">{step.description}</div>
+                                </div>
+                            ))}
                         </div>
                     </div>
                 </div>
                 <div>
                     <div className="about-sidebar-card reveal">
-                        <div className="profile-placeholder "><img src={profile[0]?.picture} alt="Profile Photo" className='w-100 h-100 object-fit-cover br-100' /></div>
-                        <div className="info-row"><span className="info-label">Location</span><span className="info-val">{profile[0]?.address}</span>
-                        </div>
-                        <div className="info-row"><span className="info-label">Origin</span><span className="info-val">{profile[0]?.nationality}</span></div>
-                        <div className="info-row"><span className="info-label">University</span><span className="info-val">{profile[0]?.university}</span></div>
-                        <div className="info-row"><span className="info-label">Program</span><span className="info-val">{profile[0]?.program}</span></div>
-                        <div className="info-row"><span className="info-label">Year</span><span className="info-val">{profile[0]?.year}</span></div>
-                        <div className="info-row"><span className="info-label">Focus</span><span className="info-val">{profile[0]?.focus}</span></div>
-                        <div className="info-row"><span className="info-label">Languages</span><span className="info-val">{profile[0]?.languages?.map((lang) => lang).join(", ")}</span></div>
+                        <div className="sec-eyebrow" style={{ marginBottom: '8px' }}>At a Glance</div>
+                        {facts.filter(([, value]) => value).map(([label, value]) => (
+                            <div className="info-row" key={label}>
+                                <span className="info-label">{label}</span>
+                                <span className="info-val">{value}</span>
+                            </div>
+                        ))}
                     </div>
                 </div>
             </div>

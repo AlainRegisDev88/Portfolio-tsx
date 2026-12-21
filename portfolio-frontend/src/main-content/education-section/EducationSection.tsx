@@ -1,35 +1,10 @@
-import EducationServices from '../../services/EducationServices';
 import { formatDateReturnYear } from '../../helpers/formatDates';
 import { site } from '../../data/site';
+import { education } from '../../data/content';
 import { Award, Cap } from '../../components/Icons';
 import './EducationSection.css'
-import { useState, useEffect } from 'react';
 
 const EducationSection = () => {
-
-    type Education = {
-        id: string,
-        uuid: string,
-        school: string,
-        program: string,
-        location: string,
-        status: string,
-        start_date: string,
-        end_date: string,
-        coursework: string[]
-    }
-    const [education, setEducation] = useState<Education[]>([]);
-
-    useEffect(()=>{
-
-        const getEducation = async() =>{
-            const result = await EducationServices.getEducation();
-            setEducation(result.data)
-        }
-        getEducation()
-        
-    },[])
-
     return (
         <section className="section" id="education">
             <div className="sec-header reveal">
@@ -42,7 +17,7 @@ const EducationSection = () => {
                     const isAshesi = course.school.toLowerCase().includes('ashesi')
                     const showHonours = isAshesi && (site.gpa !== '' || site.deansList.length > 0)
                     return (
-                        <div className={`edu-card${showHonours ? ' edu-card-honours' : ''}`} key={course.uuid}>
+                        <div className={`edu-card${showHonours ? ' edu-card-honours' : ''}`} key={course.school}>
                             <div className="edu-degree">{course.program} · {formatDateReturnYear(course.start_date)} – {formatDateReturnYear(course.end_date)}</div>
                             <div className="edu-school">{course.school}</div>
                             <div className="edu-detail" style={{ color: 'var(--text2)' }}>{course.location}</div>

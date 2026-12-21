@@ -1,34 +1,8 @@
-import { useState, useEffect } from 'react';
 import './ExperienceSection.css'
-import ExperincesServices from '../../services/ExperiencesService';
+import { experience as experiences } from '../../data/content';
 import { formatDate } from '../../helpers/formatDates';
 
-const ExperinceSection = () => {
-
-
-    type Experiences = {
-        id: string,
-        uuid: string,
-        name: string,
-        category: string,
-        organisation: string,
-        description: string,
-        start_date: string,
-        end_date?: string
-    }
-
-    const [experiences, setExperiences] = useState<Experiences[]>([])
-
-    useEffect(() => {
-        const getExperiences = async () => {
-            const result = await ExperincesServices.getExperiences();
-            setExperiences(result.data)
-        }
-
-        getExperiences()
-    }, [])
-
-
+const ExperienceSection = () => {
     return (
         <section className="section" id="experience">
             <div className="sec-header reveal">
@@ -39,7 +13,7 @@ const ExperinceSection = () => {
 
                 {experiences.map((experience) => {
                     return (
-                        <div className="exp-card" key={experience.uuid}>
+                        <div className="exp-card" key={experience.name}>
                             <div className="exp-type">{experience.category}</div>
                             <div className="exp-title">{experience.name}</div>
                             <div className="exp-org">{experience.organisation}</div>
@@ -53,4 +27,4 @@ const ExperinceSection = () => {
     );
 }
 
-export default ExperinceSection;
+export default ExperienceSection;

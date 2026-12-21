@@ -70,3 +70,27 @@
         margin: 4px;
         font-family: var(--font-mono)
     }
+.learning {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.learning-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-right: 6px;
+}
+
+.learning-chip {
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px dashed var(--accent-line);
+    color: var(--accent);
+    font-size: 13px;
+}

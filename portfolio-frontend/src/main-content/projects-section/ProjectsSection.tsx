@@ -1,19 +1,7 @@
-import { useEffect, useState } from 'react';
 import './ProjectsSection.css'
-import ProjectsService from '../../services/ProjectsService';
+import { projects } from '../../data/content';
 import { featuredProject } from '../../data/site';
 import { ArrowUpRight, GitHub } from '../../components/Icons';
-
-type Project = {
-    id: number,
-    uuid: string,
-    category: string,
-    name: string,
-    languages: string[],
-    description: string,
-    github_url: string,
-    live_url: string
-}
 
 const FeaturedProject = () => {
     const p = featuredProject
@@ -57,14 +45,6 @@ const FeaturedProject = () => {
 }
 
 const ProjectsSection = () => {
-    const [projects, setProjects] = useState<Project[]>([])
-
-    useEffect(() => {
-        ProjectsService.getProjects()
-            .then((results) => setProjects(results.data))
-            .catch(() => setProjects([]))
-    }, [])
-
     // The featured project is shown above; don't repeat it if it's also in the database.
     const others = projects.filter((p) => p.name.toLowerCase() !== featuredProject.name.toLowerCase())
 
@@ -81,16 +61,16 @@ const ProjectsSection = () => {
 
             {others.length > 0 && (
                 <div className="projects-grid">
-                    {others.map((project) => (
-                        <div className="project-card" key={project.uuid}>
+                    {others.map((project, index) => (
+                        <div className="project-card" key={project.name}>
                             <div className="project-img">
                                 <svg className="project-img-pattern" viewBox="0 0 400 160" aria-hidden="true">
                                     <defs>
-                                        <pattern id={`dots-${project.uuid}`} width="20" height="20" patternUnits="userSpaceOnUse">
+                                        <pattern id={`dots-${index}`} width="20" height="20" patternUnits="userSpaceOnUse">
                                             <circle cx="1" cy="1" r="1" fill="white" />
                                         </pattern>
                                     </defs>
-                                    <rect width="400" height="160" fill={`url(#dots-${project.uuid})`} />
+                                    <rect width="400" height="160" fill={`url(#dots-${index})`} />
                                 </svg>
                                 <span className="project-img-label">{project.category.toUpperCase()}</span>
                             </div>
