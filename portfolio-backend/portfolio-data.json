@@ -1,0 +1,491 @@
+[
+{
+  "model": "portfolio.profile",
+  "pk": 1,
+  "fields": {
+    "about_me": [
+      "I'm Regis, a Computer Science student at Ashesi University in Ghana, originally from Ngororero, Western Province, Rwanda. I'm a MasterCard Foundation Scholar and a graduate of the Aspire Leaders Program, committed to using technology as a force for good across Africa.",
+      "My mission is to build AI-powered tools that solve real problems — from weather prediction models for subsistence farmers in Rwanda to data systems that empower communities across the continent. I believe that the most impactful technology is built close to the people who need it.",
+      "Beyond code, I serve as CMO and Developer on Annotate, a research workspace startup, and serve in Youths For Change at Ashesi, where we run digital skills training and community outreach programs. I play guitar and some games when the code needs to breathe."
+    ],
+    "name": "Regis Alain Udahemuka",
+    "picture": "profile_pics/IMG-20260313-WA0070-EDIT_1.jpg",
+    "address": "Accra, Ghana",
+    "nationality": "Rwanda 🇷🇼",
+    "university": "Ashesi Universiy",
+    "program": "BSc. Computer Science",
+    "year": "Sophomore",
+    "focus": "",
+    "languages": [
+      "English",
+      "Kinyarwanda"
+    ]
+  }
+},
+{
+  "model": "portfolio.skills",
+  "pk": 1,
+  "fields": {
+    "uuid": "0956314f-2404-412c-b5c6-e315af0136b6",
+    "name": "Python",
+    "category": "programming",
+    "proficiency": 65,
+    "currently_learning": false
+  }
+},
+{
+  "model": "portfolio.skills",
+  "pk": 2,
+  "fields": {
+    "uuid": "b862bc17-71cf-45cc-82c6-26baa5f90dfb",
+    "name": "JavaScript",
+    "category": "programming",
+    "proficiency": 55,
+    "currently_learning": false
+  }
+},
+{
+  "model": "portfolio.skills",
+  "pk": 3,
+  "fields": {
+    "uuid": "383300c6-3688-410c-bef3-0d1e67db0b91",
+    "name": "TypeScript",
+    "category": "programming",
+    "proficiency": 50,
+    "currently_learning": false
+  }
+},
+{
+  "model": "portfolio.skills",
+  "pk": 4,
+  "fields": {
+    "uuid": "e74bfabd-6554-4da6-964d-efefa7f9f82a",
+    "name": "Java",
+    "category": "programming",
+    "proficiency": 40,
+    "currently_learning": false
+  }
+},
+{
+  "model": "portfolio.skills",
+  "pk": 5,
+  "fields": {
+    "uuid": "2ddab389-654c-4033-848c-8e5a270148bd",
+    "name": "SQL",
+    "category": "programming",
+    "proficiency": 45,
+    "currently_learning": false
+  }
+},
+{
+  "model": "portfolio.skills",
+  "pk": 6,
+  "fields": {
+    "uuid": "92fec159-813d-4339-9150-249bb0a317aa",
+    "name": "Data Analysis",
+    "category": "AI and data science",
+    "proficiency": 75,
+    "currently_learning": false
+  }
+},
+{
+  "model": "portfolio.skills",
+  "pk": 7,
+  "fields": {
+    "uuid": "aedd108e-963b-43bd-b0e5-eece4c4fdf9a",
+    "name": "Machine Learning",
+    "category": "AI and data science",
+    "proficiency": 50,
+    "currently_learning": false
+  }
+},
+{
+  "model": "portfolio.skills",
+  "pk": 8,
+  "fields": {
+    "uuid": "a7bcd95b-b7a1-4a26-b068-c82c78354609",
+    "name": "Data Visualization",
+    "category": "AI and data science",
+    "proficiency": 70,
+    "currently_learning": false
+  }
+},
+{
+  "model": "portfolio.skills",
+  "pk": 9,
+  "fields": {
+    "uuid": "0257db39-f525-4596-b99b-79dca1320563",
+    "name": "Pandas / Numpy",
+    "category": "AI and data science",
+    "proficiency": 75,
+    "currently_learning": false
+  }
+},
+{
+  "model": "portfolio.skills",
+  "pk": 10,
+  "fields": {
+    "uuid": "48543409-ee25-4386-8a24-1f6543bd8f90",
+    "name": "Deep Learning",
+    "category": "AI and data science",
+    "proficiency": 30,
+    "currently_learning": false
+  }
+},
+{
+  "model": "portfolio.skills",
+  "pk": 11,
+  "fields": {
+    "uuid": "2317fdac-9320-4906-b36a-10594ad124cf",
+    "name": "React",
+    "category": "web_development",
+    "proficiency": 70,
+    "currently_learning": false
+  }
+},
+{
+  "model": "portfolio.skills",
+  "pk": 12,
+  "fields": {
+    "uuid": "06f9774e-008d-4f35-89ae-fe2b7b70fbcd",
+    "name": "HTML / CSS",
+    "category": "web_development",
+    "proficiency": 80,
+    "currently_learning": false
+  }
+},
+{
+  "model": "portfolio.skills",
+  "pk": 13,
+  "fields": {
+    "uuid": "20748676-8d37-4f7d-b5a6-7ef5c490aff2",
+    "name": "ExpressAPI",
+    "category": "web_development",
+    "proficiency": 50,
+    "currently_learning": false
+  }
+},
+{
+  "model": "portfolio.skills",
+  "pk": 14,
+  "fields": {
+    "uuid": "0d9aa34e-dacc-43d8-ae25-01c37eec6a5b",
+    "name": "Bootstrap",
+    "category": "web_development",
+    "proficiency": 45,
+    "currently_learning": false
+  }
+},
+{
+  "model": "portfolio.skills",
+  "pk": 15,
+  "fields": {
+    "uuid": "7d7431bb-2593-4951-895f-fbf17364d05b",
+    "name": "Git",
+    "category": "tools",
+    "proficiency": 100,
+    "currently_learning": false
+  }
+},
+{
+  "model": "portfolio.skills",
+  "pk": 16,
+  "fields": {
+    "uuid": "13b4167b-7ea3-44fc-9b03-98182ad8af76",
+    "name": "GitHub",
+    "category": "tools",
+    "proficiency": 100,
+    "currently_learning": false
+  }
+},
+{
+  "model": "portfolio.skills",
+  "pk": 17,
+  "fields": {
+    "uuid": "60382421-cb4d-4f7d-9d1d-b15f766c78a1",
+    "name": "Jupyter",
+    "category": "tools",
+    "proficiency": 50,
+    "currently_learning": false
+  }
+},
+{
+  "model": "portfolio.skills",
+  "pk": 18,
+  "fields": {
+    "uuid": "d7f7a32f-eeed-40cb-8204-a13478891d5b",
+    "name": "Figma",
+    "category": "tools",
+    "proficiency": 50,
+    "currently_learning": false
+  }
+},
+{
+  "model": "portfolio.skills",
+  "pk": 19,
+  "fields": {
+    "uuid": "4f905b7d-dea7-46e7-bca5-7c75fa6b6bc8",
+    "name": "Excel",
+    "category": "tools",
+    "proficiency": 50,
+    "currently_learning": false
+  }
+},
+{
+  "model": "portfolio.skills",
+  "pk": 20,
+  "fields": {
+    "uuid": "274e6f6a-bf5a-48f7-9b00-6f85682d32ef",
+    "name": "Firebase",
+    "category": "tools",
+    "proficiency": 50,
+    "currently_learning": false
+  }
+},
+{
+  "model": "portfolio.skills",
+  "pk": 21,
+  "fields": {
+    "uuid": "171b961e-bc42-4879-af46-cc0d8fe477c0",
+    "name": "TensorFlow",
+    "category": "tools",
+    "proficiency": 0,
+    "currently_learning": true
+  }
+},
+{
+  "model": "portfolio.skills",
+  "pk": 22,
+  "fields": {
+    "uuid": "8b113a44-bb60-48d7-8553-84ecedf06695",
+    "name": "R",
+    "category": "tools",
+    "proficiency": 0,
+    "currently_learning": true
+  }
+},
+{
+  "model": "portfolio.skills",
+  "pk": 23,
+  "fields": {
+    "uuid": "46a4354d-278f-4343-b399-3996c63b1381",
+    "name": "Power BI",
+    "category": "AI and data science",
+    "proficiency": 0,
+    "currently_learning": true
+  }
+},
+{
+  "model": "portfolio.skills",
+  "pk": 24,
+  "fields": {
+    "uuid": "1feddc6c-1a36-43b5-8b84-b9f49842d816",
+    "name": "Tableau",
+    "category": "AI and data science",
+    "proficiency": 0,
+    "currently_learning": true
+  }
+},
+{
+  "model": "portfolio.projects",
+  "pk": 1,
+  "fields": {
+    "uuid": "95cc0d43-1c6a-40ad-9cda-3a358dfac049",
+    "name": "Business Sales Performance Dashboard",
+    "category": "Sales Analytics",
+    "languages": [
+      "Python",
+      "R",
+      "React",
+      "Data Science"
+    ],
+    "description": "End-to-end analytics pipeline on the Online Retail Kaggle dataset. Python for preprocessing, R for statistical modeling, React + Recharts for an interactive dashboard. Built during a Data Science internship at Future Interns.",
+    "github": true,
+    "live": true
+  }
+},
+{
+  "model": "portfolio.projects",
+  "pk": 2,
+  "fields": {
+    "uuid": "a12bf3e2-3686-4999-b3a5-325c23fdde1f",
+    "name": "Annotate — Research Companion",
+    "category": "Research Workspace",
+    "languages": [
+      "React",
+      "Browser Extension",
+      "React",
+      "Startup"
+    ],
+    "description": "Co-founding member, CMO, and frontend developer on Annotate — an all-in-one research workspace featuring spatial memory mapping, context recall, and session replay. Targeting students who lose knowledge between sessions.",
+    "github": true,
+    "live": false
+  }
+},
+{
+  "model": "portfolio.experience",
+  "pk": 1,
+  "fields": {
+    "uuid": "8f89cf0c-bf1d-42ec-ab46-1751981fb7d9",
+    "name": "Data Science & Analytics Intern",
+    "category": "Internship",
+    "organisation": "Future Interns — Remote",
+    "description": "Built a full business sales performance analytics project using Python for data preprocessing, R for statistical analysis, and React for an interactive dashboard. CIN ID: FIT/MAY26/DS18653.\r\nMay 2026 – Jun 2026",
+    "start_date": "2026-05-01",
+    "end_date": "2026-06-01"
+  }
+},
+{
+  "model": "portfolio.experience",
+  "pk": 2,
+  "fields": {
+    "uuid": "761a65da-22cd-4e80-b937-375728f391a1",
+    "name": "Community Track Intern",
+    "category": "Community Internship",
+    "organisation": "Codetopia Community",
+    "description": "Contributing to one of Ghana's developer communities — supporting events, open-source contributions, content, and developer engagement across the Codetopia community.",
+    "start_date": "2026-06-01",
+    "end_date": null
+  }
+},
+{
+  "model": "portfolio.experience",
+  "pk": 3,
+  "fields": {
+    "uuid": "6e8236f7-ff06-481a-bc01-e84983192502",
+    "name": "CMO & Frontend Developer",
+    "category": "Startup · Leadership",
+    "organisation": "Annotate Research Workspace",
+    "description": "Co-founder responsible for go-to-market strategy, customer research, and React frontend development. Designed the brand identity and led the GTM pitch. Building the browser extension component in JavaScript.\r\n2024 – Present",
+    "start_date": "2025-09-15",
+    "end_date": null
+  }
+},
+{
+  "model": "portfolio.experience",
+  "pk": 4,
+  "fields": {
+    "uuid": "285200e9-f857-4a3f-b31e-4fc3b3b79429",
+    "name": "Youths For Change",
+    "category": "Leadership · Community",
+    "organisation": "Ashesi University",
+    "description": "Co-leading a student-driven initiative focused on digital skills training for underserved communities and menstrual hygiene education outreach programs across Berekuso.",
+    "start_date": "2026-01-01",
+    "end_date": null
+  }
+},
+{
+  "model": "portfolio.education",
+  "pk": 1,
+  "fields": {
+    "uuid": "fb077d2b-00aa-40e5-b8e9-e27b3453f1f8",
+    "school": "Ashesi University",
+    "program": "BSc. Computer Science",
+    "location": "Berekuso, Eastern Region, Ghana",
+    "status": "MasterCard Foundation Scholar",
+    "start_date": "2025-09-07",
+    "end_date": "2029-05-31",
+    "coursework": [
+      "Data Structures",
+      "Algorithms",
+      "Calculus",
+      "Linear Algebra",
+      "Data Science",
+      "OOP (Java)",
+      "Discrete Math",
+      "Leadership"
+    ]
+  }
+},
+{
+  "model": "portfolio.education",
+  "pk": 2,
+  "fields": {
+    "uuid": "83095201-0508-4de7-980b-6a845b02c569",
+    "school": "Aspire Leaders Program",
+    "program": "Leadership Program",
+    "location": "Cohort 1, 2026",
+    "status": "Graduate",
+    "start_date": "2026-02-01",
+    "end_date": "2026-04-01",
+    "coursework": [
+      "Servant Leadership",
+      "Community Impact",
+      "Career Development",
+      "Global Perspective"
+    ]
+  }
+},
+{
+  "model": "portfolio.journey",
+  "pk": 1,
+  "fields": {
+    "uuid": "b291ea0c-13c2-4040-92ad-9acbc1c05f8b",
+    "start_date": "2021-09-01",
+    "end_date": "2024-08-01",
+    "title": "High School",
+    "institution": "College Saint Andre, Rwanda",
+    "description": "Completed secondary education and began exploring programming and technology independently."
+  }
+},
+{
+  "model": "portfolio.journey",
+  "pk": 2,
+  "fields": {
+    "uuid": "7db1f099-d0de-453f-b1b3-7511359b0990",
+    "start_date": "2026-02-04",
+    "end_date": "2026-04-07",
+    "title": "Aspire Leaders Program",
+    "institution": "Cohort 1, 2026",
+    "description": "Developed leadership frameworks and community impact skills alongside exceptional peers from across Africa."
+  }
+},
+{
+  "model": "portfolio.journey",
+  "pk": 3,
+  "fields": {
+    "uuid": "3f3ba573-f02d-44a2-8b90-b44cc1874302",
+    "start_date": "2026-05-01",
+    "end_date": "2026-06-01",
+    "title": "Future Interns",
+    "institution": "Internship: Data Science & Analytics",
+    "description": "Successfully completed a 1-month internship program in Data Science & Analytics at Future Interns from May-2026 to June-2026."
+  }
+},
+{
+  "model": "portfolio.journey",
+  "pk": 4,
+  "fields": {
+    "uuid": "6af97511-d1fd-40f3-9fe4-2bf9d798a0dc",
+    "start_date": "2026-06-01",
+    "end_date": "2026-08-01",
+    "title": "Codetopia Community",
+    "institution": "Internship: Projects and Open-source",
+    "description": "Completed a 2-month internship at Codetopia community. I mastered source control (Git, GitHub) which suits me well for collaboration."
+  }
+},
+{
+  "model": "portfolio.journey",
+  "pk": 5,
+  "fields": {
+    "uuid": "d2923bfe-4bf4-460c-9f1e-592501f64271",
+    "start_date": "2025-09-04",
+    "end_date": null,
+    "title": "BSc. Computer Science",
+    "institution": "Ashesi University · MasterCard Foundation Scholar",
+    "description": "Building foundations in CS while working on real-world projects in data science, web development, and AI research."
+  }
+},
+{
+  "model": "portfolio.journey",
+  "pk": 6,
+  "fields": {
+    "uuid": "2e73b3a5-81a6-4749-9547-691d1801c09e",
+    "start_date": null,
+    "end_date": null,
+    "title": "AI/ML Engineer",
+    "institution": "Focused on African challenges",
+    "description": "Building crop disease detection, weather prediction, and community intelligence systems for farmers in my home region."
+  }
+}
+]
