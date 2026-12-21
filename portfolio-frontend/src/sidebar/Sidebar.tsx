@@ -1,4 +1,6 @@
 import './Sidebar.css'
+import { site } from '../data/site'
+import { Download } from '../components/Icons'
 
 
 type SidebarProps = {
@@ -10,7 +12,7 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
     
     return (
         <aside className={`sidebar${isOpen ? ' open' : ''}`} id="sidebar">
-            <div className="sidebar-logo">Regis<br /><span>CS Student · AI Engineer</span></div>
+            <a className="sidebar-logo" href="#home" onClick={onClose}>Regis<span className="sidebar-logo-dot">.</span><br /><span>CS Student · AI Engineer</span></a>
             <nav className="sidebar-nav">
                 <div className="nav-section">Main</div>
                 <a className="nav-item active" href="#home" onClick={onClose}>
@@ -87,7 +89,14 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
                     </svg>Contact
                 </a>
             </nav>
-            <div className="sidebar-footer">Ashesi University · C29</div>
+            <div className="sidebar-footer">
+                {site.resumeUrl && (
+                    <a className="sidebar-resume" href={site.resumeUrl} target="_blank" rel="noreferrer">
+                        <Download size={14} /> Résumé
+                    </a>
+                )}
+                <div>Ashesi University · C29</div>
+            </div>
         </aside>
     );
 }

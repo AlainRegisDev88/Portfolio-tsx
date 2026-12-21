@@ -1,4 +1,4 @@
-import { useEffect, useRef, type MouseEvent } from 'react'
+import { useEffect, useRef } from 'react'
 import './MainContent.css'
 import HomePage from './homepage/HomePage'
 import AboutSection from './about-section/AboutSection'
@@ -11,6 +11,7 @@ import BooksSection from './books-section/BooksSection'
 import HobbiesSection from './hobbies-section/HobbiesSection'
 import AchievementsSection from './achievements-section/AchievementsSection'
 import BlogSection from './blog-section/BlogSection'
+import ContactSection from './contact-section/ContactSection'
 import Footer from '../footer/Footer'
 
 type MainContentProps = {
@@ -30,7 +31,6 @@ type NeuralNode = {
 
 const MainContent = ({ sidebarOpen, toggleSidebar, closeSidebar }: MainContentProps) => {
     const canvasRef = useRef<HTMLCanvasElement | null>(null)
-    const preventDefault = (event: MouseEvent<HTMLAnchorElement>) => event.preventDefault()
 
     useEffect(() => {
         const canvas = canvasRef.current
@@ -182,28 +182,6 @@ const MainContent = ({ sidebarOpen, toggleSidebar, closeSidebar }: MainContentPr
         return () => barObserver.disconnect()
     }, [])
 
-    useEffect(() => {
-        const pbContainer = document.getElementById('personality-bars')
-        if (!pbContainer) return
-        const pbObserver = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        entry.target.querySelectorAll<HTMLElement>('[data-pw]').forEach((bar) => {
-                            setTimeout(() => {
-                                bar.style.width = `${bar.dataset.pw}%`
-                            }, 300)
-                        })
-                        pbObserver.unobserve(entry.target)
-                    }
-                })
-            },
-            { threshold: 0.3 }
-        )
-        pbObserver.observe(pbContainer)
-        return () => pbObserver.disconnect()
-    }, [])
-
     return (
         <>
 
@@ -220,7 +198,7 @@ const MainContent = ({ sidebarOpen, toggleSidebar, closeSidebar }: MainContentPr
             <main className="main">
 
                 {/* <!-- HOME --> */}
-                <HomePage preventDefault={preventDefault} />
+                <HomePage />
 
                 {/* <!-- ABOUT --> */}
                 <AboutSection />
@@ -229,7 +207,7 @@ const MainContent = ({ sidebarOpen, toggleSidebar, closeSidebar }: MainContentPr
                 <SkillsSection />
 
                 {/* <!-- PROJECTS --> */}
-                <ProjectsSection preventDefault={preventDefault} />
+                <ProjectsSection />
 
                 {/* <!-- EXPERIENCE --> */}
                 <ExperinceSection />
@@ -251,6 +229,9 @@ const MainContent = ({ sidebarOpen, toggleSidebar, closeSidebar }: MainContentPr
                 
                 {/* <!-- BLOG --> */}
                 <BlogSection />
+
+                {/* <!-- CONTACT --> */}
+                <ContactSection />
 
                 {/* <!-- FOOTER --> */}
                 <Footer />

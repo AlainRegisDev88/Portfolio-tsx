@@ -90,3 +90,49 @@
         color: var(--text3);
         font-family: var(--font-mono)
     }
+.sidebar-logo {
+    display: block;
+    text-decoration: none
+}
+
+.sidebar-logo-dot {
+    color: var(--accent) !important;
+    font-weight: 700 !important
+}
+
+.nav-item.active {
+    border-left-color: var(--accent) !important
+}
+
+.sidebar-resume {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding: 10px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--accent-line);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+}
+
+.sidebar-resume:hover {
+    background: var(--accent);
+    color: #111
+}
+
+.sidebar-logo > span:not(.sidebar-logo-dot) {
+    display: inline-block;
+    margin-top: 6px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    color: var(--text3) !important;
+    font-weight: 400 !important;
+}

@@ -40,7 +40,6 @@ const AboutSection = () => {
         const getProjects = async () => {
             try {
                 const result = await ProfileServices.getProfile()
-                console.log(result.data)
                 setProfile(result.data)
             } catch (error) {
                 console.log(error)
@@ -57,7 +56,6 @@ const AboutSection = () => {
 
             } catch (error) {
                 console.error("Issue with loading data", error);
-                alert("We are having trouble loading this page! Please Refresh");
                 // Here you can use state error and display it in case its needed
             }
         }
@@ -76,7 +74,7 @@ const AboutSection = () => {
             <div className="about-grid reveal">
                 <div>
                     <div className="about-bio">
-                        {profile[0]?.about_me.map((about_me_unit) => { return (<p>{about_me_unit}</p>) })}
+                        {profile[0]?.about_me?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
                     </div>
                     <div style={{ marginTop: '48px' }}>
                         <div className="sec-eyebrow" style={{ marginBottom: '20px' }}>My Journey</div>
@@ -84,7 +82,7 @@ const AboutSection = () => {
 
                             {journey.map((step) => {
                                 return (
-                                    <div id={step.uuid} className="tl-item">
+                                    <div key={step.uuid} className="tl-item">
                                         <div className="tl-year">{formatDate(step.start_date)} – {formatDate(step.end_date)}</div>
                                         <div className="tl-role">{step.title}</div>
                                         <div className="tl-org">{step.institution}</div>
@@ -107,12 +105,6 @@ const AboutSection = () => {
                         <div className="info-row"><span className="info-label">Year</span><span className="info-val">{profile[0]?.year}</span></div>
                         <div className="info-row"><span className="info-label">Focus</span><span className="info-val">{profile[0]?.focus}</span></div>
                         <div className="info-row"><span className="info-label">Languages</span><span className="info-val">{profile[0]?.languages?.map((lang) => lang).join(", ")}</span></div>
-                    </div>
-                    <div
-                        style={{ marginTop: '24px', background: 'var(--surface2)', border: '1px solid var(--border)', borderRadius: '12px', padding: '28px' }}
-                        className="reveal">
-                        <div className="sec-eyebrow" style={{ marginBottom: '16px' }}>Personality</div>
-                        <div id="personality-bars"></div>
                     </div>
                 </div>
             </div>

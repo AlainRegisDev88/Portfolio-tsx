@@ -60,3 +60,57 @@
      margin: 3px;
      font-family: var(--font-mono)
  }
+.edu-card-honours {
+    border-color: var(--accent-line) !important;
+    background:
+        radial-gradient(90% 70% at 100% 0%, rgba(232, 182, 90, 0.12), transparent 60%),
+        linear-gradient(180deg, var(--surface2), var(--surface)) !important;
+}
+
+.edu-honours {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.edu-gpa {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-line);
+    color: var(--accent);
+}
+
+.edu-gpa svg {
+    align-self: center
+}
+
+.edu-gpa-num {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.edu-gpa-scale {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    opacity: 0.8;
+}
+
+.edu-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--accent-line);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 11px;
+}

@@ -39,7 +39,7 @@ const ExperinceSection = () => {
 
                 {experiences.map((experience) => {
                     return (
-                        <div className="exp-card">
+                        <div className="exp-card" key={experience.uuid}>
                             <div className="exp-type">{experience.category}</div>
                             <div className="exp-title">{experience.name}</div>
                             <div className="exp-org">{experience.organisation}</div>

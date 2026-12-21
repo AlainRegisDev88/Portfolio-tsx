@@ -57,8 +57,8 @@ class Projects(models.Model):
     category = models.CharField(max_length=50, blank=True)
     languages = models.JSONField(blank=True, default=list)
     description = models.TextField(blank=True)
-    github = models.BooleanField(default=False)
-    live = models.BooleanField(default=False)
+    github_url = models.URLField(blank=True)
+    live_url = models.URLField(blank=True)
     
     def __str__(self):
         return self.name
