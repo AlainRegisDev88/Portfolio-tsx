@@ -9,16 +9,16 @@ export const site = {
     role: 'Computer Science @ Ashesi University',
 
     // Academic highlights, shown in the hero and on the Ashesi education card.
-    gpa: '',            // e.g. '3.85'
-    gpaScale: '4.0',
-    deansList: [] as string[],   // e.g. ['Fall 2025', 'Spring 2026']
+    gpa: '3.82',
+    gpaScale: '4.00',
+    deansList: ['Dec 2025 – May 2026'] as string[],   // one entry per award, as on the CV
 
     // Put your CV at public/resume.pdf and keep this as '/resume.pdf',
     // or paste a full link (Google Drive, etc.).
-    resumeUrl: '',
+    resumeUrl: '/resume.pdf',
 
-    email: '',          // e.g. 'you@example.com'
-    linkedin: '',       // e.g. 'https://www.linkedin.com/in/your-handle'
+    email: 'ualainregis@gmail.com',
+    linkedin: 'https://www.linkedin.com/in/regis-alain-udahemuka',
     github: 'https://github.com/AlainRegisDev88',
 }
 

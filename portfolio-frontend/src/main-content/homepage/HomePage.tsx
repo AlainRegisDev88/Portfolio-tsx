@@ -64,7 +64,7 @@ const HomePage = () => {
                     <div className="highlight highlight-gold">
                         <div className="highlight-label"><Award size={14} /> Dean's List</div>
                         <div className="highlight-value highlight-value-sm">
-                            {site.deansList.length}× honoree
+                            {site.deansList.length > 1 ? `${site.deansList.length}× honoree` : 'Honoree, Ashesi University'}
                         </div>
                         <div className="highlight-note">{site.deansList.join(' · ')}</div>
                     </div>
