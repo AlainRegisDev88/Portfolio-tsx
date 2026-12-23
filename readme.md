@@ -2,6 +2,8 @@
 
 Personal portfolio: React 19, TypeScript and Vite, deployed as a static site on Vercel.
 
+Live at https://regis-udahemuka.vercel.app
+
 ## Run locally
 
 ```bash
