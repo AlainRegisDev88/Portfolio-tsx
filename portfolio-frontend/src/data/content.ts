@@ -289,7 +289,7 @@ export const experience: Experience[] = [
         "description": "Household outreach on menstrual hygiene, digital skills training for local school students, and coordinating logistics for household visits and school engagement."
     },
     {
-        "name": "CMO & Development Team Member",
+        "name": "Co-founder, CMO & Developer",
         "category": "Startup",
         "organisation": "Annotate Research Workspace",
         "start_date": "2025-09-01",
