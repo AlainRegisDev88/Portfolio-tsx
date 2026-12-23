@@ -27,8 +27,8 @@ Books, certifications, achievements, hobbies and blog posts are in their section
 
 ## Deploy (Vercel)
 
-Import the repository at vercel.com and set **Root Directory** to `portfolio-frontend`;
-Vercel detects Vite and needs no other settings. Pushes to `main` go live, other branches get preview URLs.
+To set it up again from scratch, import the repository at vercel.com and set **Root Directory** to `portfolio-frontend`;
+Vercel detects Vite and needs no other settings. The repository is connected: pushes to `main` go live, other branches get preview URLs.
 
 ## History
 
