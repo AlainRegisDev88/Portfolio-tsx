@@ -41,7 +41,7 @@ const HobbiesSection = () => {
                 <div className="hobby-card">
                     <div className="hobby-icon">🌍</div>
                     <div className="hobby-title">Community Building</div>
-                    <div className="hobby-desc">Co-leading Youths For Change, teaching digital skills, and believing that the most
+                    <div className="hobby-desc">Mentoring with Youths For Change, teaching digital skills, and believing that the most
                         meaningful technology is built with community, not for it.</div>
                 </div>
             </div>

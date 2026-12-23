@@ -35,12 +35,12 @@ const CertificationSection = () => {
                 <div className="cert-card">
                     <div className="cert-issuer">MasterCard Foundation</div>
                     <div className="cert-name">MasterCard Foundation Scholar</div>
-                    <div className="cert-date">2024 – 2028</div>
+                    <div className="cert-date">2025 – 2029</div>
                 </div>
                 <div className="cert-card">
                     <div className="cert-issuer">Codetopia</div>
-                    <div className="cert-name">Community Internship — Developer Relations</div>
-                    <div className="cert-date">Jun 2026 – Present</div>
+                    <div className="cert-name">Community Internship — Projects & Open Source</div>
+                    <div className="cert-date">Jun – Jul 2026</div>
                 </div>
             </div>
         </section>

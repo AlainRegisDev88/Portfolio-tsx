@@ -11,7 +11,7 @@ export const site = {
     // Academic highlights, shown in the hero and on the Ashesi education card.
     gpa: '3.82',
     gpaScale: '4.00',
-    deansList: ['Dec 2025 – May 2026'] as string[],   // one entry per award, as on the CV
+    deansList: ['Fall 2025', 'Spring 2026'] as string[],   // one entry per semester on the transcript
 
     // Put your CV at public/resume.pdf and keep this as '/resume.pdf',
     // or paste a full link (Google Drive, etc.).

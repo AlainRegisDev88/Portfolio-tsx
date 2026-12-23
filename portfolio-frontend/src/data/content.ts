@@ -29,7 +29,7 @@ export type Experience = {
     category: string
     organisation: string
     description: string
-    start_date: string
+    start_date: string | null // null: current role, start date not recorded
     end_date: string | null
 }
 
@@ -56,7 +56,7 @@ export const profile: Profile = {
     "about_me": [
         "I'm Regis, a Computer Science student at Ashesi University in Ghana, originally from Ngororero, Western Province, Rwanda. I'm a MasterCard Foundation Scholar and a graduate of the Aspire Leaders Program, committed to using technology as a force for good across Africa.",
         "My mission is to build AI-powered tools that solve real problems — from weather prediction models for subsistence farmers in Rwanda to data systems that empower communities across the continent. I believe that the most impactful technology is built close to the people who need it.",
-        "Beyond code, I serve as CMO and Developer on Annotate, a research workspace startup, and serve in Youths For Change at Ashesi, where we run digital skills training and community outreach programs. I play guitar and some games when the code needs to breathe."
+        "Beyond code, I serve as CMO and Developer on Annotate, a research workspace startup, and mentor with Youths For Change at Ashesi, where we run digital skills training and community outreach programs. I play guitar and some games when the code needs to breathe."
     ],
     "name": "Regis Alain Udahemuka",
     "address": "Accra, Ghana",
@@ -229,7 +229,7 @@ export const projects: Project[] = [
             "React",
             "Data Science"
         ],
-        "description": "End-to-end analytics pipeline on the Online Retail Kaggle dataset. Python for preprocessing, R for statistical modeling, React + Recharts for an interactive dashboard. Built during a Data Science internship at Future Interns.",
+        "description": "End-to-end analytics pipeline on the Online Retail Kaggle dataset. Python for preprocessing, R for statistical modeling, React + Recharts for an interactive dashboard.",
         "github_url": "",
         "live_url": ""
     },
@@ -249,12 +249,28 @@ export const projects: Project[] = [
 
 export const experience: Experience[] = [
     {
-        "name": "Community Track Intern",
-        "category": "Community Internship",
-        "organisation": "Codetopia Community",
-        "start_date": "2026-06-01",
+        "name": "Library Work Study",
+        "category": "Work Study",
+        "organisation": "Todd & Ruth Warren Library, Ashesi University",
+        "start_date": "2026-10-01",
         "end_date": null,
-        "description": "Contributing to one of Ghana's developer communities — supporting events, open-source contributions, content, and developer engagement across the Codetopia community."
+        "description": "Assist students at the circulation desk with borrowing and returns, support them with document printing, and keep campus TV displays current by uploading and scheduling new video content."
+    },
+    {
+        "name": "Mentor",
+        "category": "Community",
+        "organisation": "Codetopia Community",
+        "start_date": null,
+        "end_date": null,
+        "description": "Mentoring in the Codetopia community, where I completed the Projects & Open Source internship track."
+    },
+    {
+        "name": "Community Intern (Projects & Open Source Track)",
+        "category": "Community Internship",
+        "organisation": "Codetopia Community — Remote",
+        "start_date": "2026-06-01",
+        "end_date": "2026-07-01",
+        "description": "Maintained community GitHub repositories, reviewing and merging pull requests from open-source contributors, and contributed code to active projects alongside other developers."
     },
     {
         "name": "Data Science & Analytics Intern",
@@ -262,23 +278,23 @@ export const experience: Experience[] = [
         "organisation": "Future Interns — Remote",
         "start_date": "2026-05-01",
         "end_date": "2026-06-01",
-        "description": "Built a full business sales performance analytics project using Python for data preprocessing, R for statistical analysis, and React for an interactive dashboard. CIN ID: FIT/MAY26/DS18653."
+        "description": "Analysed customer churn on the Telco dataset with pandas and seaborn, and marketing funnel conversion on the Bank Marketing Campaign dataset. Published both as documented Jupyter notebooks on GitHub. CIN ID: FIT/MAY26/DS18653."
     },
     {
-        "name": "Youths For Change",
-        "category": "Leadership · Community",
-        "organisation": "Ashesi University",
-        "start_date": "2026-01-01",
+        "name": "Mentor",
+        "category": "Community",
+        "organisation": "Youths For Change, Ashesi University",
+        "start_date": "2025-11-01",
         "end_date": null,
-        "description": "Co-leading a student-driven initiative focused on digital skills training for underserved communities and menstrual hygiene education outreach programs across Berekuso."
+        "description": "Household outreach on menstrual hygiene, digital skills training for local school students, and coordinating logistics for household visits and school engagement."
     },
     {
-        "name": "CMO & Frontend Developer",
-        "category": "Startup · Leadership",
+        "name": "CMO & Development Team Member",
+        "category": "Startup",
         "organisation": "Annotate Research Workspace",
-        "start_date": "2025-09-15",
+        "start_date": "2025-09-01",
         "end_date": null,
-        "description": "Co-founder responsible for go-to-market strategy, customer research, and React frontend development. Designed the brand identity and led the GTM pitch. Building the browser extension component in JavaScript."
+        "description": "Ran 25+ user interviews and MVP tests that shaped the roadmap, built core React components, and tested six pricing models to validate a GH₵20–100/month student price."
     }
 ]
 
@@ -289,7 +305,7 @@ export const education: Education[] = [
         "location": "Berekuso, Eastern Region, Ghana",
         "status": "MasterCard Foundation Scholar",
         "start_date": "2025-09-07",
-        "end_date": "2029-05-31",
+        "end_date": "2029-06-30",
         "coursework": [
             "Data Structures",
             "Algorithms",
@@ -349,9 +365,9 @@ export const journey: JourneyStep[] = [
     {
         "title": "Codetopia Community",
         "institution": "Internship: Projects and Open-source",
-        "description": "Completed a 2-month internship at Codetopia community. I mastered source control (Git, GitHub) which suits me well for collaboration.",
+        "description": "Completed a 2-month internship at Codetopia community, mastering source control (Git, GitHub) and collaboration. Now a mentor there.",
         "start_date": "2026-06-01",
-        "end_date": "2026-08-01"
+        "end_date": "2026-07-01"
     },
     {
         "title": "AI/ML Engineer",

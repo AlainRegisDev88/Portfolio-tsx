@@ -20,14 +20,14 @@ const BlogSection = () => {
                 <div className="blog-card">
                     <div className="blog-tag">Learning</div>
                     <div className="blog-title">From CSV Files to Full Dashboards: My Python → R → React Workflow</div>
-                    <div className="blog-excerpt">A practical breakdown of the data science pipeline I used in my internship —
+                    <div className="blog-excerpt">A practical breakdown of a data science pipeline —
                         cleaning data with pandas, modeling in R, and building a live React dashboard from scratch.</div>
                     <div className="blog-meta"><span>6 min read</span><span>Coming soon</span></div>
                 </div>
                 <div className="blog-card">
                     <div className="blog-tag">Leadership</div>
                     <div className="blog-title">What Running a Club Taught Me About Shipping Software</div>
-                    <div className="blog-excerpt">Co-leading Youths For Change and building Annotate simultaneously taught me that the
+                    <div className="blog-excerpt">Mentoring with Youths For Change and building Annotate simultaneously taught me that the
                         hardest part of any project is the same: keeping people aligned when the path isn't clear.</div>
                     <div className="blog-meta"><span>5 min read</span><span>Coming soon</span></div>
                 </div>

@@ -13,12 +13,12 @@ const ExperienceSection = () => {
 
                 {experiences.map((experience) => {
                     return (
-                        <div className="exp-card" key={experience.name}>
+                        <div className="exp-card" key={`${experience.name}-${experience.organisation}`}>
                             <div className="exp-type">{experience.category}</div>
                             <div className="exp-title">{experience.name}</div>
                             <div className="exp-org">{experience.organisation}</div>
                             <div className="exp-desc">{experience.description}</div>
-                            <div className="exp-period">{formatDate(experience.start_date)} – {formatDate(experience.end_date)}</div>
+                            <div className="exp-period">{experience.start_date ? `${formatDate(experience.start_date)} – ${formatDate(experience.end_date)}` : 'Present'}</div>
                         </div>
                     )
                 })}

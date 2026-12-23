@@ -13,7 +13,7 @@ const AchievementsSection = () => {
                     <div className="ach-title">MasterCard Foundation Scholar</div>
                     <div className="ach-detail">Highly competitive scholarship supporting transformative African leaders pursuing
                         higher education at Ashesi University.</div>
-                    <div className="ach-year">2024</div>
+                    <div className="ach-year">2025 – 2029</div>
                 </div>
                 <div className="ach-card">
                     <div className="ach-cat">Leadership Program</div>
@@ -34,21 +34,21 @@ const AchievementsSection = () => {
                     <div className="ach-title">Co-Founder, Annotate</div>
                     <div className="ach-detail">Built and pitched a research workspace startup as a freshman — handling both the CMO
                         and developer roles simultaneously.</div>
-                    <div className="ach-year">2024 – Present</div>
+                    <div className="ach-year">2025 – Present</div>
                 </div>
                 <div className="ach-card">
                     <div className="ach-cat">Internship</div>
                     <div className="ach-title">Data Science Intern at Future Interns</div>
-                    <div className="ach-detail">Completed a data science and analytics internship, delivering a full end-to-end
-                        analytics project using Python, R, and React.</div>
+                    <div className="ach-detail">Completed a data science and analytics internship, analysing customer churn and marketing funnel
+                        conversion and publishing both studies as documented notebooks.</div>
                     <div className="ach-year">2026</div>
                 </div>
                 <div className="ach-card">
                     <div className="ach-cat">Community</div>
-                    <div className="ach-title">Co-Leader, Youths For Change</div>
+                    <div className="ach-title">Mentor, Youths For Change</div>
                     <div className="ach-detail">Building digital literacy and health education programs for communities around Ashesi
                         University's campus in Berekuso.</div>
-                    <div className="ach-year">2024 – Present</div>
+                    <div className="ach-year">Nov 2025 – Present</div>
                 </div>
             </div>
         </section>
